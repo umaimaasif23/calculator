@@ -1,0 +1,382 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* ==================================================
+                    BODY
+================================================== */
+
+body{
+
+    min-height:100vh;
+
+    background:linear-gradient(-45deg,#d9a653,#764ba2,#1c424a,#eb59a4);
+
+    background-size:400% 400%;
+
+    animation:gradientAnimation 15s ease infinite;
+
+    transition:.4s ease;
+
+}
+
+@keyframes gradientAnimation{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+/* ==================================================
+                CALCULATOR CARD
+================================================== */
+
+.calculator{
+
+    width:100%;
+    max-width:360px;
+    max-height: 600px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    border-radius:25px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+    transition:.35s;
+
+}
+
+.calculator:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/* ==================================================
+                    HEADER
+================================================== */
+
+.title{
+
+    color:#fff;
+
+    font-size:28px;
+
+    font-weight:600;
+
+}
+
+#themeToggle{
+
+    width:46px;
+
+    height:46px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:.3s;
+
+}
+
+#themeToggle:hover{
+
+    transform:rotate(20deg) scale(1.08);
+
+    background:rgba(255,255,255,.25);
+
+}
+
+/* ==================================================
+                    DISPLAY
+================================================== */
+
+.display{
+
+    margin-bottom:20px;
+
+}
+
+.previous-operand{
+
+    min-height:22px;
+
+    color:#e8e8e8;
+
+    font-size:15px;
+
+    font-weight:500;
+
+}
+
+#display{
+
+    height:65px;
+
+    background:rgba(255,255,255,.15);
+
+    border:none;
+
+    border-radius:15px;
+
+    color:#fff;
+
+    font-size:32px;
+
+    font-weight:bold;
+
+    box-shadow:none;
+
+}
+
+#display:focus{
+
+    outline:none;
+
+    box-shadow:none;
+
+    background:rgba(255,255,255,.18);
+
+}
+
+#display::placeholder{
+
+    color:white;
+
+}
+
+/* ==================================================
+                    BUTTON GRID
+================================================== */
+
+.buttons{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:12px;
+
+}
+
+/* ==================================================
+                COMMON BUTTON STYLE
+================================================== */
+
+.buttons .btn{
+
+    height:58px;
+
+    border:none;
+
+    border-radius:16px;
+
+    font-size:21px;
+
+    font-weight:600;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:.25s ease;
+
+    box-shadow:0 6px 15px rgba(0,0,0,.18);
+
+}
+
+.buttons .btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.buttons .btn:active{
+
+    transform:scale(.95);
+
+}
+
+/* ==================================================
+                NUMBER BUTTONS
+================================================== */
+
+.btn-number{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.btn-number:hover{
+
+    background:rgba(255,255,255,.25);
+
+}
+
+/* ==================================================
+                OPERATOR BUTTONS
+================================================== */
+
+.btn-operator{
+
+    background:#ff9800;
+
+}
+
+.btn-operator:hover{
+
+    background:#fb8c00;
+
+}
+
+/* ==================================================
+                ACTION BUTTONS
+================================================== */
+
+.btn-action{
+
+    background:#ef5350;
+
+}
+
+.btn-action:hover{
+
+    background:#e53935;
+
+}
+
+/* ==================================================
+                EQUAL BUTTON
+================================================== */
+
+.btn-equal{
+
+    background:#2ecc71;
+
+}
+
+.btn-equal:hover{
+
+    background:#27ae60;
+
+}
+
+/* ==================================================
+                ZERO BUTTON
+================================================== */
+
+.zero{
+
+    grid-column:span 2;
+
+}
+
+/* ==================================================
+                DARK MODE
+================================================== */
+
+body.dark{
+
+    background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+
+}
+
+body.dark .calculator{
+
+    background:rgba(17,24,39,.70);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+body.dark #display{
+
+    background:rgba(255,255,255,.08);
+
+}
+
+body.dark .btn-number{
+
+    background:rgba(255,255,255,.08);
+
+}
+
+body.dark .btn-number:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+/* ==================================================
+                RESPONSIVE
+================================================== */
+
+@media (max-width:576px){
+
+    .calculator{
+
+        max-width:340px;
+
+    }
+
+    .title{
+
+        font-size:24px;
+
+    }
+
+    #display{
+
+        font-size:28px;
+
+        height:60px;
+
+    }
+
+    .buttons .btn{
+
+        height:54px;
+
+        font-size:18px;
+
+    }
+
+}
